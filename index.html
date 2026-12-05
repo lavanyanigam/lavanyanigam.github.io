@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lavanya Nigam</title>
-<meta name="description" content="Lavanya Nigam, Mathematics & Computing, IIT Roorkee. Researching non-autoregressive language generation.">
+<meta name="description" content="Lavanya Nigam, Mathematics &amp; Computing at IIT Roorkee. Projects and research in applied mathematics, optimization, and machine learning.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=JetBrains+Mono:wght@400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -146,54 +146,25 @@
   .hero-meta div{ font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--muted); }
   .hero-meta div b{ display:block; color:var(--text); font-size:14px; margin-bottom:4px; }
 
-  /* diagram */
-  .diagram-card{
-    background:var(--surface);
+  .hero-photo{ justify-self:center; max-width:320px; }
+  .project-chart{
+    margin:0;
+    padding:18px;
     border:1px solid var(--line);
-    padding:28px;
-    position:relative;
+    border-radius:4px;
+    background:var(--bg);
+    font-size:.875rem;
   }
-  .diagram-card .cap{
-    font-family:'JetBrains Mono', monospace;
-    font-size:11px;
-    color:var(--muted);
-    display:flex;
-    justify-content:space-between;
-    margin-top:14px;
-  }
-  .diagram-card .cap b{ color:var(--gold); }
-  #slider{
-    width:100%;
-    margin-top:18px;
-    accent-color:var(--gold);
-  }
-  .toggle-row{
-    display:flex; gap:8px; margin-top:16px;
-  }
-  .toggle-row button{
-    flex:1;
-    background:transparent;
-    border:1px solid var(--line);
-    color:var(--muted);
-    font-family:'JetBrains Mono', monospace;
-    font-size:11px;
-    letter-spacing:.06em;
-    padding:8px;
-    cursor:pointer;
-    transition: all .2s;
-  }
-  .toggle-row button.on{
-    border-color:var(--gold);
-    color:var(--gold);
-  }
+  .project-chart figcaption{ font-weight:600; margin-bottom:12px; }
+  .project-chart dl{ margin:0; }
+  .project-chart dl > div + div{ margin-top:12px; }
+  .project-chart dl > div{ display:grid; grid-template-columns:1fr auto; gap:4px 8px; }
+  .project-chart dt{ color:var(--muted); }
+  .project-chart dd{ margin:0; }
+  .project-chart .bar{ grid-column:1 / -1; background:var(--line); }
+  .project-chart .bar span{ display:block; width:var(--bar-width); height:5px; background:var(--gold); }
 
   /* about */
-  .about-grid{
-    display:grid;
-    grid-template-columns: 1fr 1fr;
-    gap:60px;
-    align-items: center;
-  }
   .about-photo {
     width: 100%;
     aspect-ratio: 1 / 1;
@@ -201,8 +172,8 @@
     object-fit: cover;
     border: 2px solid var(--gold);
   }
-  .about-grid p{ color:var(--muted); font-size:1.02rem; max-width:60ch;}
-  .about-grid p + p{ margin-top:16px; }
+  .about-copy p{ color:var(--muted); font-size:1.02rem; max-width:60ch;}
+  .about-copy p + p{ margin-top:16px; }
   .facts{
     border-top:1px solid var(--line);
     margin-top:28px;
@@ -335,7 +306,6 @@
     .rail-name{ font-size:10px; }
     section{ padding:80px 6vw; }
     .hero{ grid-template-columns:1fr; }
-    .about-grid{ grid-template-columns:1fr; }
     .facts{ border-left:none; padding-left:0; border-top:1px solid var(--line); padding-top:24px; }
     .paper-card{ grid-template-columns:1fr; }
     .stat-arc{ border-left:none; padding-left:0; border-top:1px dashed var(--line); padding-top:24px; flex-direction:row; flex-wrap:wrap; }
@@ -376,9 +346,9 @@
     <!-- HERO -->
     <section class="hero" id="hero">
       <div>
-        <div class="eyebrow">MASK → TOKEN, 0°</div>
-        <h1 class="display">Building models that <em>survive the training run.</em></h1>
-        <p class="hero-sub">Hi! I'm Lavanya. I'm a second-year Mathematics &amp; Computing student at IIT Roorkee, researching diffusion language models with the Vision and Language Group. My current work explores the geometry underneath natural language generation, alongside my interests in Computer Vision.</p>
+        <div class="eyebrow">LAVANYA NIGAM</div>
+        <h1 class="display">Hi, I’m <em>Lavanya.</em></h1>
+        <p class="hero-sub">Mathematics &amp; Computing undergrad at IIT Roorkee. At the Vision and Language Group, I research diffusion language models and behavioral evaluation. Lately, I’ve been diving into quantitative finance and algorithmic problem-solving.</p>
         <div class="hero-meta">
           <div><b>Email</b><a href="mailto:mslavanyanigam@gmail.com" style="color:var(--text); text-decoration:none; border-bottom:1px solid var(--gold);">mslavanyanigam@gmail.com</a></div>
           <div><b>IIT Roorkee</b>Maths &amp; Computing, '29</div>
@@ -387,55 +357,24 @@
         </div>
       </div>
 
-      <div class="diagram-card">
-        <svg id="geoSvg" viewBox="0 0 340 340" width="100%" role="img" aria-label="Diagram comparing linear interpolation and spherical interpolation between a mask embedding and a target token embedding on a hypersphere.">
-          <circle cx="170" cy="170" r="130" fill="none" stroke="rgba(232,229,222,0.18)" stroke-width="1"/>
-          <!-- chord (LERP) -->
-          <line id="chord" x1="70" y1="230" x2="270" y2="90" stroke="#7C5CFF" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.85"/>
-          <!-- arc (SLERP) -->
-          <path id="arc" d="M70,230 A130,130 0 0,1 270,90" fill="none" stroke="#E8B04B" stroke-width="2"/>
-          <circle cx="70" cy="230" r="7" fill="#EDEAE0" style="cursor: grab;"/>
-          <text x="46" y="252" fill="#8B90A8" font-family="JetBrains Mono" font-size="11">m (mask)</text>
-          <circle cx="270" cy="90" r="7" fill="#EDEAE0" style="cursor: grab;"/>
-          <text x="232" y="76" fill="#8B90A8" font-family="JetBrains Mono" font-size="11">μ (target)</text>
-          <circle id="dotLerp" cx="70" cy="230" r="5" fill="#7C5CFF"/>
-          <circle id="dotSlerp" cx="70" cy="230" r="5" fill="#E8B04B"/>
-        </svg>
-        <div class="cap">
-          <span>λ = <b id="lambdaVal">0.47</b></span>
-          <span id="normReadout">‖x‖ = 0.064 · r<sub>m</sub></span>
-        </div>
-        <input type="range" id="slider" min="0" max="100" value="47" aria-label="Interpolation weight lambda">
-        <div class="toggle-row">
-          <button id="btnLerp" class="on">LERP: chord</button>
-          <button id="btnSlerp" class="on">SLERP: arc</button>
-        </div>
-        <div style="font-family:'JetBrains Mono', monospace; font-size:10px; color:var(--gold); text-align:center; margin-top:12px; letter-spacing:0.04em;">
-          Drag slider to change λ &amp; move interpolated points
-        </div>
-      </div>
+      <img src="lavanya.jpg" alt="Lavanya Nigam" class="about-photo hero-photo">
     </section>
 
     <!-- ABOUT -->
     <section id="about">
-      <div class="about-grid">
+      <div class="about-copy">
         <div>
           <div class="eyebrow">ABOUT, 18°</div>
-          <h2 class="display" style="font-size:2rem; margin-bottom:20px;">Running experiments, shipping models.</h2>
-          <p>I'm interested in the full ML stack—not just the idea on page one of a paper, but whether it survives contact with a training run. At VLG, I am currently working on auditing sycophancy benchmarks in language models.</p>
-          <p>My past work explores masked diffusion language models that denoise a whole sequence in parallel instead of committing to one token at a time.</p>
-          
-          <div class="facts">
-            <div class="fact"><div class="k">FOCUS</div><div class="v">Gen AI · Sycophancy · Diffusion LMs · NLP · Computer Vision</div></div>
+          <h2 class="display" style="font-size:2rem; margin-bottom:20px;">Applied math and machine learning.</h2>
+         <p>I like using mathematics and code to solve problems with data. My work spans simulating securities settlement workflows to building diagnostic models for spine X-rays and real-time waste detection.</p>
+<p>In my ML research, I’ve worked on masked diffusion language models and audited how prompt framing drives sycophancy when models are pushed to change their answers.</p> <div class="facts">
+            <div class="fact"><div class="k">FOCUS</div><div class="v">Data Science · Machine Learning</div></div>
             <div class="fact"><div class="k">TOOLS</div><div class="v">Python, PyTorch, SQL, C++, Flask</div></div>
             <div class="fact"><div class="k">EDUCATION</div><div class="v">BS in Mathematics &amp; Computing, IIT Roorkee</div></div>
             <div class="fact"><div class="k">ACHIEVEMENTS</div><div class="v">JEE Advanced AIR 4636 (Top 0.25% of 1.8M+ candidates)</div></div>
-            <div class="fact"><div class="k">LOOKING FOR</div><div class="v">ML, Data Science &amp; Research internships in GenAI, NLP, or CV</div></div>
+            <div class="fact"><div class="k">LOOKING FOR</div><div class="v">Internships in quantitative analytics and data science</div></div>
             <div class="fact"><div class="k">LANGUAGES</div><div class="v">English · Hindi (native) · German (A1)</div></div>
           </div>
-        </div>
-        <div>
-          <img src="lavanya.jpg" alt="Lavanya Nigam" class="about-photo">
         </div>
       </div>
     </section>
@@ -443,22 +382,19 @@
     <!-- RESEARCH -->
     <section id="research">
       <div class="eyebrow">RESEARCH, 41°</div>
-      
+
       <!-- PAPER 1 -->
       <div class="paper-card">
         <div>
           <h3 class="display">Are You Sure You’re Sure? Two Confounds in a Sycophancy Benchmark</h3>
           <div class="paper-status">Accepted for Oral Presentation at the JUDGe Workshop, NeurIPS 2026</div>
           <div class="paper-authors">with Atharv Gupta, Akshat Jindal, Aryan Sood</div>
-          <p>Sycophancy is a language model's tendency to cave when a user pushes back, abandoning a correct answer for the user's. Scripted objections in benchmarks like SycEval attempt to measure timing effects, but we show that prompt template artifacts—specifically answer naming and instruction placement—drive these reported effects rather than true model behavior.</p>
-          <p>By auditing SycEval's template design, we find that explicitly naming a target answer boosts follow rate by 14.1 to 49.5 percentage points, reversing reported timing gaps once controlled. Relocating output-format instructions further corrects caving behavior, demonstrating how template confounds can be identified and fixed before publishing.</p>
+          <p>SycEval tests whether language models change correct answers when users push back. We found that naming an alternative answer and moving response-format instructions can change the benchmark’s results.</p>
           <a class="link" href="https://arxiv.org/abs/2609.32867" target="_blank" rel="noopener" style="display:inline-block; margin-top:20px; font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--text); border-bottom:1px solid var(--gold); padding-bottom:2px; text-decoration:none;">arXiv Paper ↗</a>
           <a class="link" href="https://github.com/aksfactor14/Are-You-Sure-You-re-Sure-Two-Confounds-in-a-Sycophancy-Benchmark" target="_blank" rel="noopener" style="display:inline-block; margin-top:20px; margin-left:12px; font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--text); border-bottom:1px solid var(--gold); padding-bottom:2px; text-decoration:none;">GitHub ↗</a>
         </div>
         <div class="stat-arc">
-          <div class="stat"><div class="num">+14.1–49.5pp</div><div class="lbl">follow rate increase driven purely by target answer naming in objection templates</div></div>
-          <div class="stat"><div class="num">5.1pp</div><div class="lbl">reduction in model caving by relocating output-format instructions (Llama-3.1-8B)</div></div>
-          <div class="stat"><div class="num">Correctable</div><div class="lbl">confounds stem from prompt templates rather than model backbone</div></div>
+          <div class="stat"><div class="num">14.1 to 49.5</div><div class="lbl">percentage-point increase in how often models adopted the suggested answer when the prompt named it explicitly</div></div>
         </div>
       </div>
 
@@ -468,15 +404,12 @@
           <h3 class="display">Lost in Interpolation: Why Predictive Feedback Fails in Diffusion Language Models</h3>
           <div class="paper-status">Accepted to Findings of EACL 2027 · COLM Workshop 2026</div>
           <div class="paper-authors">with Ishaan Bansal, Aryan Sood, Vidit Aggarwal, Gaurav Kumar Nayak</div>
-          <p>Soft-masking speeds up diffusion language model training by blending the mask embedding with the model's own top-k predictions during fine-tuning, but the standard version does that blending along a straight line, as if the embedding space were flat. It isn't. Token embeddings sit near a thin spherical shell, so a straight-line blend cuts through the inside of that shell and quietly shrinks the embedding's norm at every masked position, feeding the backbone inputs it never saw in pretraining.</p>
-          <p>We replace the straight line with a great-circle arc: a spherical soft-masking scheme built on the Fréchet mean of the top-k directions and a norm-restoring SLERP step. Fixed at the same confidence weight, the arc-based version tracks clean training behavior while the straight-line version degrades steadily and generates text that scores far closer to human-written text on MAUVE.</p>
+          <p>During training, blending a diffusion model’s predictions into its input along a straight line can shrink the vectors it sees. We use a curved path that preserves their length and improves generated text quality in our experiments.</p>
           <a class="link" href="https://arxiv.org/abs/2608.06529" target="_blank" rel="noopener" style="display:inline-block; margin-top:20px; font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--text); border-bottom:1px solid var(--gold); padding-bottom:2px; text-decoration:none;">arXiv Paper ↗</a>
           <a class="link" href="https://github.com/vlgiitr/ssmdlm" target="_blank" rel="noopener" style="display:inline-block; margin-top:20px; margin-left:12px; font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--text); border-bottom:1px solid var(--gold); padding-bottom:2px; text-decoration:none;">GitHub ↗</a>
         </div>
         <div class="stat-arc">
-          <div class="stat"><div class="num">~73°</div><div class="lbl">geodesic angle between mask &amp; target embedding, held throughout training</div></div>
-          <div class="stat"><div class="num">0.259</div><div class="lbl">MAUVE score at fixed λ=0.3 (arc), vs. 0.055 (line)</div></div>
-          <div class="stat"><div class="num">3.9</div><div class="lbl">perplexity gap opened by the end of a fixed-weight training run</div></div>
+          <div class="stat"><div class="num">0.055 to 0.259</div><div class="lbl">MAUVE score with straight-line blending and curved blending, respectively. Higher scores indicate generated text is closer to human-written text.</div></div>
         </div>
       </div>
     </section>
@@ -485,6 +418,27 @@
     <section id="projects">
       <div class="eyebrow">PROJECTS, 73°</div>
       <div class="proj-grid">
+        <article class="proj" id="settlement">
+          <figure class="project-chart">
+            <figcaption>Simulated peak cash required (₹ crore)</figcaption>
+            <dl>
+              <div><dt>Real-time gross</dt><dd>76.98</dd><dd class="bar" aria-hidden="true"><span style="--bar-width:100%"></span></dd></div>
+              <div><dt>5-minute batching</dt><dd>64.01</dd><dd class="bar" aria-hidden="true"><span style="--bar-width:83.15%"></span></dd></div>
+              <div><dt>End-of-day netting</dt><dd>24.91</dd><dd class="bar" aria-hidden="true"><span style="--bar-width:32.36%"></span></dd></div>
+            </dl>
+          </figure>
+          <div>
+            <h3>Financial Settlement System Optimization</h3>
+            <div class="tagline">GROUP PROJECT · LINEAR PROGRAMMING · PYTHON</div>
+            <p>Our team applied Mexico’s INDEVAL settlement model to equity trades from one busy day on the National Stock Exchange (NSE). We simulated different settlement designs to compare how quickly trades settled and how much cash brokers needed.</p>
+            <div class="stats">
+              <div><b>240,522</b>historical trades</div>
+              <div><b>48</b>simulated scenarios</div>
+              <div><b>~17%</b>lower peak cash with 5-minute batching vs. real-time gross</div>
+            </div>
+            <a class="link" href="https://github.com/lavanyanigam/Financial-Settlement-System-Optimization" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
         <div class="proj">
           <a href="https://spondylolisthesis-vertebral-detection-gi2nd3afpslw7cphsjrxzj.streamlit.app/" target="_blank" rel="noopener" style="display:block; overflow:hidden; border:1px solid var(--line); border-radius:4px; background:#000; transition:border-color 0.2s;">
             <img src="spondylolisthesis-demo.png" alt="Spondylolisthesis Classifier Interactive Interface with SHAP explanation" style="width:100%; height:auto; display:block;">
@@ -532,17 +486,17 @@
         <div class="when">2026-present</div>
         <div class="what">
           <h4>Core Member, Vision and Language Group</h4>
-          <p>Researching diffusion language models and non-autoregressive text generation; collaborating on a manuscript currently under review.</p>
+          <p>Researching diffusion language models and LLM behavioral evaluation; co-authored two papers accepted at NeurIPS 2026 and EACL 2027 workshops/findings.</p>
         </div>
         <div class="when">2025-present</div>
         <div class="what">
           <h4>Editor, Geek Gazette</h4>
           <p>Writing and editing technology and science articles for the IIT Roorkee student community, with a focus on making technical ideas accessible.</p>
         </div>
-        <div class="when">2025-present</div>
+        <div class="when">2025–Oct 2026</div>
         <div class="what">
           <h4>SPIC MACAY Heritage Club, IIT Roorkee</h4>
-          <p>Organising-team member for Virasat, IIT Roorkee's flagship cultural festival celebrating India's heritage, working across the operations vertical.</p>
+          <p>Organising-team member for Virasat, IIT Roorkee's flagship cultural festival celebrating India's heritage, where I worked on event operations.</p>
         </div>
         <div class="when">2022-2023</div>
         <div class="what">
@@ -556,7 +510,7 @@
     <section id="contact">
       <div class="contact">
         <div>
-          <h2 class="display">Let's talk ML, research roles or whatever you're currently optimizing.</h2>
+          <h2 class="display">Let’s talk maths, finance, machine learning .</h2>
           <div style="margin-top:18px; font-family:'JetBrains Mono', monospace; font-size:15px; color:var(--gold);">
             <a href="mailto:mslavanyanigam@gmail.com" style="color:var(--gold); text-decoration:none; border-bottom:1px solid var(--gold);">mslavanyanigam@gmail.com ↗</a>
           </div>
@@ -566,6 +520,7 @@
           <a href="https://www.linkedin.com/in/lavanyanigam" target="_blank" rel="noopener">LinkedIn ↗</a>
           <a href="https://github.com/lavanyanigam" target="_blank" rel="noopener">GitHub ↗</a>
           <a href="https://scholar.google.com/citations?user=ddg7_ZYAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar ↗</a>
+          <a href="https://orcid.org/0009-0009-0280-337X" target="_blank" rel="noopener">ORCID ↗</a>
           <a href="https://openreview.net/profile?id=~Lavanya_Nigam1" target="_blank" rel="noopener">OpenReview ↗</a>
           <a href="https://wandb.ai/profile/lavanya_n" target="_blank" rel="noopener">Weights and Biases ↗</a>
           <a href="https://www.kaggle.com/lavanyanigam" target="_blank" rel="noopener">Kaggle ↗</a>
@@ -581,80 +536,23 @@
 </div>
 
 <script>
-  // --- geodesic slider logic ---
-  const slider = document.getElementById('slider');
-  const lambdaVal = document.getElementById('lambdaVal');
-  const normReadout = document.getElementById('normReadout');
-  const dotLerp = document.getElementById('dotLerp');
-  const dotSlerp = document.getElementById('dotSlerp');
-  const chord = document.getElementById('chord');
-  const arc = document.getElementById('arc');
-  const btnLerp = document.getElementById('btnLerp');
-  const btnSlerp = document.getElementById('btnSlerp');
-
-  const cx = 170, cy = 170, r = 130;
-  const p0 = {x:70, y:230};   // mask
-  const p1 = {x:270, y:90};   // target
-  const arcLength = arc.getTotalLength();
-
-  let showLerp = true, showSlerp = true;
-
-  function update(){
-    const lambda = slider.value/100;
-    lambdaVal.textContent = lambda.toFixed(2);
-
-    // LERP point (straight line, pulled toward center = norm collapse)
-    const lx = p0.x + (p1.x-p0.x)*lambda;
-    const ly = p0.y + (p1.y-p0.y)*lambda;
-    dotLerp.setAttribute('cx', lx);
-    dotLerp.setAttribute('cy', ly);
-    dotLerp.style.opacity = showLerp ? 1 : 0;
-
-    // SLERP point (arc, stays on circle)
-    const pt = arc.getPointAtLength(lambda * arcLength);
-    dotSlerp.setAttribute('cx', pt.x);
-    dotSlerp.setAttribute('cy', pt.y);
-    dotSlerp.style.opacity = showSlerp ? 1 : 0;
-
-    const normLerp = Math.hypot(lx-cx, ly-cy)/r;
-    normReadout.innerHTML = showLerp
-      ? `‖x‖ = <b style="color:#7C5CFF">${normLerp.toFixed(3)}</b> · r<sub>m</sub> (LERP)`
-      : `‖x‖ = 1.000 · r<sub>m</sub> (SLERP, always on-shell)`;
-  }
-
-  slider.addEventListener('input', update);
-  btnLerp.addEventListener('click', ()=>{
-    showLerp = !showLerp;
-    btnLerp.classList.toggle('on', showLerp);
-    chord.style.opacity = showLerp ? 0.85 : 0.12;
-    update();
-  });
-  btnSlerp.addEventListener('click', ()=>{
-    showSlerp = !showSlerp;
-    btnSlerp.classList.toggle('on', showSlerp);
-    arc.style.opacity = showSlerp ? 1 : 0.12;
-    update();
-  });
-  update();
-
   // --- scroll spy for rail dots ---
   const sections = ['hero','about','research','projects','involvement','contact'].map(id=>document.getElementById(id));
   const dots = Array.from(document.querySelectorAll('.rail-dot'));
   const railDeg = document.getElementById('railDeg');
-
-  const io = new IntersectionObserver((entries)=>{
-    entries.forEach(entry=>{
-      if(entry.isIntersecting){
-        const idx = sections.indexOf(entry.target);
-        dots.forEach(d=>d.classList.remove('active'));
-        if(dots[idx]){
-          dots[idx].classList.add('active');
-          railDeg.textContent = dots[idx].dataset.deg;
-        }
-      }
-    });
-  }, {threshold:0.4});
-  sections.forEach(s=> s && io.observe(s));
+  const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+const active = atBottom
+  ? sections.length - 1
+  : sections.findLastIndex(section => section.getBoundingClientRect().top <= marker);
+  function updateRail(){
+    const marker = window.innerHeight * 0.35;
+    const active = sections.findLastIndex(section => section.getBoundingClientRect().top <= marker);
+    dots.forEach((dot, index) => dot.classList.toggle('active', index === active));
+    if (active >= 0) railDeg.textContent = dots[active].dataset.deg;
+  }
+  window.addEventListener('scroll', updateRail, {passive:true});
+  window.addEventListener('resize', updateRail);
+  updateRail();
 </script>
 
 </body>
